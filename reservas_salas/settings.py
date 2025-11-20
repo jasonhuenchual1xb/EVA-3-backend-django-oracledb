@@ -80,7 +80,7 @@ WSGI_APPLICATION = 'reservas_salas.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
-# Asegúrate de que 'env' ya esté definido arriba (como vimos en la respuesta anterior)
+
 
 # settings.py
 
@@ -89,12 +89,12 @@ DATABASES = {
         # Motor para Oracle
         'ENGINE': 'django.db.backends.oracle',
         
-        # Lectura de variables explícita
-        'NAME': env('ORACLE_NAME'),         # Lee 'XE'
-        'USER': env('ORACLE_USER'),         # Lee 'system'
-        'PASSWORD': env('ORACLE_PASSWORD'), # Lee la clave
-        'HOST': env('ORACLE_HOST'),         # Lee 'localhost'
-        'PORT': env('ORACLE_PORT'),         # Lee '1521'
+        # Lectura de variables
+        'NAME': env('ORACLE_NAME'),         # Esto lee 'XE'
+        'USER': env('ORACLE_USER'),         # y esto 'system'
+        'PASSWORD': env('ORACLE_PASSWORD'), # eso lee la clave
+        'HOST': env('ORACLE_HOST'),         #  'localhost'
+        'PORT': env('ORACLE_PORT'),         # por ultimo '1521'
     }
 }
 
@@ -122,11 +122,12 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = 'en-us'
 
-TIME_ZONE = 'UTC'
+#TIME_ZONE = 'UTC'
+TIME_ZONE = 'America/Santiago'
 
 USE_I18N = True
 
-USE_TZ = True
+USE_TZ = False
 
 
 # Static files (CSS, JavaScript, Images)
